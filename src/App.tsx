@@ -101,7 +101,10 @@ function App() {
       }
     }
     const handleKey = (event: globalThis.KeyboardEvent) => {
-      if (event.key === 'Escape') setLangOpen(false)
+      if (event.key === 'Escape') {
+        setLangOpen(false)
+        langButtonRef.current?.focus()
+      }
     }
     window.addEventListener('pointerdown', handlePointer)
     window.addEventListener('keydown', handleKey)
@@ -266,7 +269,10 @@ function App() {
                 <img className="flag-img" src={currentLang.flagUrl} alt="" width={22} height={22} />
                 <ChevronDown size={11} className="lang-caret" aria-hidden="true" />
               </button>
-              {langOpen && (
+              <div
+                className={`lang-drawer${langOpen ? ' is-open' : ''}`}
+                aria-hidden={!langOpen}
+              >
                 <div className="lang-menu" role="listbox" aria-label={t.languageLabel}>
                   {LANGUAGES.map((option) => (
                     <button
@@ -286,7 +292,7 @@ function App() {
                     </button>
                   ))}
                 </div>
-              )}
+              </div>
             </div>
 
             <button
