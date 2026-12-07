@@ -1,32 +1,66 @@
-# React + TypeScript + Vite
+# Elementa
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+An interactive periodic table with 3D atoms, hover previews, and a multilingual interface.
 
-Currently, two official plugins are available:
+**Live demo:** https://ecyrbe.github.io/periodic-table/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Screenshots
 
-## React Compiler
+### Hover preview
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Explore key facts for any element without opening it.
 
-## Expanding the Oxlint configuration
+![Periodic table with Carbon hover preview](docs/screenshots/table-carbon-preview.png)
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+### Element window
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+Open an element to explore its properties and 3D atom.
+
+![Carbon detail window](docs/screenshots/carbon-window.png)
+
+### Full-screen 3D atom
+
+Rotate, zoom, toggle the valence shell, and watch the nucleus move.
+
+![Carbon 3D atom in full screen](docs/screenshots/carbon-3d-fullscreen.png)
+
+## Features
+
+- All 118 elements with categories, properties, and localized data.
+- Hover previews with a description, key stats, and category colors.
+- Interactive 3D atoms built with Three.js, including a valence-only view and animated nucleons.
+- English, French, German, and Spanish UI with automatic browser-language detection.
+- Dark and light themes, search and category filters, keyboard navigation, and fullscreen views.
+- Animated shared-element transitions between the table and detail window.
+
+## Development
+
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Build and preview the production bundle:
+
+```bash
+npm run build
+npm run preview
+```
+
+Lint:
+
+```bash
+npm run lint
+```
+
+## Tech stack
+
+React 19, TypeScript, Vite, Three.js, @react-three/fiber, @react-three/drei, and lucide-react.
+
+## Data
+
+Element data comes from the [Bowserinator periodic-table JSON](https://github.com/Bowserinator/Periodic-Table-JSON). Localized element names and descriptions use Wikipedia and Wikidata.
+
+## License
+
+[MIT](LICENSE) © Elementa contributors
