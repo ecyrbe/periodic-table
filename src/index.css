@@ -1,0 +1,218 @@
+:root {
+  --bg: #04070e;
+  --bg-soft: #070d17;
+  --panel: rgba(5, 14, 24, 0.72);
+  --panel-solid: #061019;
+  --text: #e6f8ff;
+  --text-muted: #92b3c8;
+  --text-dim: #607e95;
+  --line: rgba(45, 212, 239, 0.16);
+  --line-strong: rgba(45, 212, 239, 0.34);
+  --accent: #2de2f0;
+  --accent-alt: #c026d3;
+  --accent-ink: #2de2f0;
+
+  --glass: rgba(5, 14, 24, 0.72);
+  --glass-strong: rgba(3, 9, 17, 0.86);
+  --card-glass: rgba(5, 14, 24, 0.62);
+  --chip-bg: rgba(45, 212, 239, 0.04);
+  --chip-bg-hover: rgba(45, 212, 239, 0.12);
+  --control-bg: rgba(45, 212, 239, 0.05);
+  --control-bg-hover: rgba(45, 212, 239, 0.14);
+  --pill-bg: rgba(45, 212, 239, 0.05);
+
+  --cell-bg-1: rgba(13, 26, 42, 0.92);
+  --cell-bg-2: rgba(4, 9, 18, 0.96);
+  --cell-grid: rgba(45, 212, 239, 0.1);
+  --cell-number-shadow: 0 0 8px rgba(45, 212, 239, 0.35);
+  --symbol-ink: #ecfeff;
+  --tint-ink: #ecfeff;
+
+  --overlay: rgba(1, 4, 10, 0.86);
+  --panel-grad-a: #06101b;
+  --panel-grad-b: #03070e;
+  --panel-shadow: 0 44px 140px -34px rgba(0, 0, 0, 0.96);
+
+  --quick-bg-1: rgba(45, 212, 239, 0.06);
+  --quick-bg-2: rgba(45, 212, 239, 0.01);
+  --section-bg: rgba(45, 212, 239, 0.022);
+  --photo-bg: rgba(0, 0, 0, 0.42);
+  --match-ring: rgba(45, 212, 239, 0.8);
+  --marker-bg: rgba(45, 212, 239, 0.03);
+
+  --brand-grad-1: #071523;
+  --brand-grad-2: #02060d;
+  --brand-border: rgba(45, 212, 239, 0.45);
+  --brand-shadow: 0 0 38px -10px rgba(45, 212, 239, 0.8);
+  --brand-inset: inset 0 0 20px rgba(45, 212, 239, 0.1);
+
+  --aurora-1: radial-gradient(circle, rgba(45, 212, 239, 0.22), transparent 66%);
+  --aurora-2: radial-gradient(circle, rgba(192, 38, 211, 0.16), transparent 66%);
+  --grid-line: rgba(45, 212, 239, 0.08);
+  --grid-opacity: 0.75;
+  --grid-size: 36px;
+  --scanline-color: rgba(0, 0, 0, 0.55);
+  --scanline-opacity: 0.16;
+
+  --selection: rgba(45, 212, 239, 0.26);
+  --scroll-thumb: rgba(45, 212, 239, 0.24);
+  --scroll-thumb-hover: rgba(45, 212, 239, 0.42);
+
+  --font-display: 'Orbitron', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Chakra Petch', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Share Tech Mono', 'SFMono-Regular', Consolas, monospace;
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --bg: #e7eff6;
+  --bg-soft: #f4f9fc;
+  --panel: rgba(255, 255, 255, 0.78);
+  --panel-solid: #ffffff;
+  --text: #061521;
+  --text-muted: #3d5a70;
+  --text-dim: #6a8499;
+  --line: rgba(6, 95, 120, 0.16);
+  --line-strong: rgba(6, 95, 120, 0.32);
+  --accent: #0891b2;
+  --accent-alt: #7c3aed;
+
+  --glass: rgba(255, 255, 255, 0.74);
+  --glass-strong: rgba(255, 255, 255, 0.9);
+  --card-glass: rgba(255, 255, 255, 0.72);
+  --chip-bg: rgba(8, 100, 125, 0.04);
+  --chip-bg-hover: rgba(8, 100, 125, 0.1);
+  --control-bg: rgba(8, 100, 125, 0.05);
+  --control-bg-hover: rgba(8, 100, 125, 0.13);
+  --pill-bg: rgba(8, 100, 125, 0.05);
+
+  --cell-bg-1: rgba(255, 255, 255, 0.97);
+  --cell-bg-2: rgba(236, 245, 252, 0.9);
+  --cell-grid: rgba(8, 100, 125, 0.08);
+  --cell-number-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+  --symbol-ink: #061521;
+  --tint-ink: #061521;
+
+  --overlay: rgba(8, 24, 40, 0.5);
+  --panel-grad-a: #ffffff;
+  --panel-grad-b: #e9f2fa;
+  --panel-shadow: 0 44px 130px -46px rgba(8, 40, 70, 0.45);
+
+  --quick-bg-1: rgba(8, 100, 125, 0.05);
+  --quick-bg-2: rgba(8, 100, 125, 0.012);
+  --section-bg: rgba(8, 100, 125, 0.03);
+  --photo-bg: rgba(8, 100, 125, 0.06);
+  --match-ring: rgba(8, 145, 178, 0.75);
+  --marker-bg: rgba(8, 100, 125, 0.03);
+
+  --brand-grad-1: #ffffff;
+  --brand-grad-2: #e0edf7;
+  --brand-border: rgba(8, 145, 178, 0.42);
+  --brand-shadow: 0 0 32px -12px rgba(8, 145, 178, 0.65);
+  --brand-inset: inset 0 0 20px rgba(8, 145, 178, 0.07);
+
+  --aurora-1: radial-gradient(circle, rgba(8, 145, 178, 0.14), transparent 66%);
+  --aurora-2: radial-gradient(circle, rgba(124, 58, 237, 0.1), transparent 66%);
+  --grid-line: rgba(8, 100, 125, 0.1);
+  --grid-opacity: 0.6;
+  --scanline-color: rgba(8, 60, 90, 0.35);
+  --scanline-opacity: 0.09;
+
+  --selection: rgba(8, 145, 178, 0.2);
+  --scroll-thumb: rgba(8, 100, 125, 0.24);
+  --scroll-thumb-hover: rgba(8, 100, 125, 0.4);
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--scanline-color) 0px,
+    var(--scanline-color) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  opacity: var(--scanline-opacity);
+  mix-blend-mode: soft-light;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+input {
+  font-family: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+::selection {
+  background: var(--selection);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border-radius: 0;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scroll-thumb-hover);
+  background-clip: content-box;
+}
