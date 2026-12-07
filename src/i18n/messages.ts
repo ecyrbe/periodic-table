@@ -34,6 +34,9 @@ export interface Messages {
   neutrons: string
   electrons: string
   dragHint: string
+  valence: string
+  valenceOnly: string
+  showAllShells: string
   atomicNumber: string
   periodLower: string
   blockLabel: (block: string) => string
@@ -109,6 +112,9 @@ const en: Messages = {
   neutrons: 'neutrons',
   electrons: 'electrons',
   dragHint: 'Drag to rotate · scroll to zoom',
+  valence: 'Valence',
+  valenceOnly: 'Show valence shell only',
+  showAllShells: 'Show all shells',
   atomicNumber: 'Atomic number',
   periodLower: 'period',
   blockLabel: (block) => `${block}-block`,
@@ -187,6 +193,9 @@ const fr: Messages = {
   neutrons: 'neutrons',
   electrons: 'électrons',
   dragHint: 'Faites glisser pour tourner · molette pour zoomer',
+  valence: 'Valence',
+  valenceOnly: 'Afficher uniquement la couche de valence',
+  showAllShells: 'Afficher toutes les couches',
   atomicNumber: 'Numéro atomique',
   periodLower: 'période',
   blockLabel: (block) => `bloc ${block}`,
@@ -264,6 +273,9 @@ const de: Messages = {
   neutrons: 'Neutronen',
   electrons: 'Elektronen',
   dragHint: 'Ziehen zum Drehen · scrollen zum Zoomen',
+  valence: 'Valenz',
+  valenceOnly: 'Nur die Valenzschale anzeigen',
+  showAllShells: 'Alle Schalen anzeigen',
   atomicNumber: 'Ordnungszahl',
   periodLower: 'Periode',
   blockLabel: (block) => `${block}-Block`,
@@ -342,6 +354,9 @@ const es: Messages = {
   neutrons: 'neutrones',
   electrons: 'electrones',
   dragHint: 'Arrastra para girar · desplaza para hacer zoom',
+  valence: 'Valencia',
+  valenceOnly: 'Mostrar solo la capa de valencia',
+  showAllShells: 'Mostrar todas las capas',
   atomicNumber: 'Número atómico',
   periodLower: 'período',
   blockLabel: (block) => `bloque ${block}`,

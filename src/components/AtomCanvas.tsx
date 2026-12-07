@@ -98,11 +98,15 @@ function Nucleus({
 }) {
   const protonRef = useRef<THREE.InstancedMesh>(null)
   const neutronRef = useRef<THREE.InstancedMesh>(null)
+  const protonBase = useRef<[number, number, number][]>([])
+  const neutronBase = useRef<[number, number, number][]>([])
+  const protonPhase = useRef<number[]>([])
+  const neutronPhase = useRef<number[]>([])
+  const dummy = useMemo(() => new THREE.Object3D(), [])
   const total = protons + neutrons
 
   useLayoutEffect(() => {
     const points = packNucleons(total, radius)
-    const dummy = new THREE.Object3D()
 
     const isProton: boolean[] = new Array(total).fill(false)
     for (let i = 0; i < protons; i++) isProton[i] = true
@@ -120,6 +124,8 @@ function Nucleus({
 
     const protonMesh = protonRef.current
     const neutronMesh = neutronRef.current
+    const protonBases: [number, number, number][] = []
+    const neutronBases: [number, number, number][] = []
     let protonIndex = 0
     let neutronIndex = 0
 
@@ -129,22 +135,59 @@ function Nucleus({
       dummy.updateMatrix()
       if (isProton[i]) {
         protonMesh?.setMatrixAt(protonIndex, dummy.matrix)
+        protonBases.push(point)
         protonIndex++
       } else {
         neutronMesh?.setMatrixAt(neutronIndex, dummy.matrix)
+        neutronBases.push(point)
         neutronIndex++
       }
     }
 
+    protonBase.current = protonBases
+    neutronBase.current = neutronBases
+    protonPhase.current = protonBases.map((_, i) => 0.4 + i * 0.87)
+    neutronPhase.current = neutronBases.map((_, i) => 2.1 + i * 0.79)
+
     if (protonMesh) {
+      protonMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage)
       protonMesh.instanceMatrix.needsUpdate = true
       protonMesh.computeBoundingSphere()
     }
     if (neutronMesh) {
+      neutronMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage)
       neutronMesh.instanceMatrix.needsUpdate = true
       neutronMesh.computeBoundingSphere()
     }
-  }, [protons, neutrons, total, radius])
+  }, [protons, neutrons, total, radius, dummy])
+
+  useFrame((state) => {
+    const time = state.clock.elapsedTime
+    const amplitude = Math.min(0.045, nucleonSize * 0.22)
+
+    const sway = (
+      mesh: THREE.InstancedMesh | null,
+      bases: [number, number, number][],
+      phases: number[],
+    ) => {
+      if (!mesh) return
+      for (let i = 0; i < bases.length; i++) {
+        const base = bases[i]
+        const phase = phases[i]
+        dummy.position.set(
+          base[0] + Math.sin(time * 8 + phase) * amplitude,
+          base[1] + Math.cos(time * 6.25 + phase * 1.4) * amplitude,
+          base[2] + Math.sin(time * 5.25 + phase * 0.8) * amplitude,
+        )
+        dummy.updateMatrix()
+        mesh.setMatrixAt(i, dummy.matrix)
+      }
+      mesh.instanceMatrix.needsUpdate = true
+    }
+
+    sway(protonRef.current, protonBase.current, protonPhase.current)
+    sway(neutronRef.current, neutronBase.current, neutronPhase.current)
+  })
 
   return (
     <group>
@@ -256,7 +299,15 @@ function ElectronShell({
   )
 }
 
-function Atom({ element, accent }: { element: ElementData; accent: string }) {
+function Atom({
+  element,
+  accent,
+  valenceOnly,
+}: {
+  element: ElementData
+  accent: string
+  valenceOnly: boolean
+}) {
   const groupRef = useRef<THREE.Group>(null)
   const layout = useMemo(() => buildLayout(element), [element])
   const neutrons = neutronsOf(element)
@@ -277,16 +328,18 @@ function Atom({ element, accent }: { element: ElementData; accent: string }) {
         nucleonSize={layout.nucleonSize}
         accent={accent}
       />
-      {shells.map((count, index) => (
-        <ElectronShell
-          key={index}
-          index={index}
-          depth={shells.length - 1 - index}
-          radius={layout.radii[index]}
-          count={count}
-          size={layout.electronSize}
-        />
-      ))}
+      {shells.map((count, index) =>
+        valenceOnly && index !== shells.length - 1 ? null : (
+          <ElectronShell
+            key={index}
+            index={index}
+            depth={shells.length - 1 - index}
+            radius={layout.radii[index]}
+            count={count}
+            size={layout.electronSize}
+          />
+        ),
+      )}
     </group>
   )
 }
@@ -300,7 +353,13 @@ function CameraRig({ distance }: { distance: number }) {
   return null
 }
 
-export default function AtomCanvas({ element }: { element: ElementData }) {
+export default function AtomCanvas({
+  element,
+  valenceOnly = false,
+}: {
+  element: ElementData
+  valenceOnly?: boolean
+}) {
   const layout = useMemo(() => buildLayout(element), [element])
   const category = getCategoryInfo(element.category)
   const distance = layout.maxRadius * 2.05 + 2.7
@@ -317,7 +376,7 @@ export default function AtomCanvas({ element }: { element: ElementData }) {
       <directionalLight position={[6, 8, 6]} intensity={0.9} />
       <directionalLight position={[-6, -4, -6]} intensity={0.35} color="#7aa7ff" />
       <Stars radius={120} depth={60} count={900} factor={3} saturation={0} fade speed={0.4} />
-      <Atom element={element} accent={category.color} />
+      <Atom element={element} accent={category.color} valenceOnly={valenceOnly} />
       <OrbitControls
         makeDefault
         autoRotate

@@ -14,6 +14,7 @@ import {
   Box,
   Maximize2,
   Minimize2,
+  Orbit,
 } from 'lucide-react'
 import type { ElementData } from '../data/elements'
 import {
@@ -119,6 +120,7 @@ export default function ElementDetail({
   const [openedWithFlight] = useState(flightActive)
   const [failedImages, setFailedImages] = useState<Record<number, boolean>>({})
   const [atomReady, setAtomReady] = useState(!flightActive)
+  const [valenceOnly, setValenceOnly] = useState(false)
   const [isFullscreen, setIsFullscreen] = useState(false)
   const [closing, setClosing] = useState(false)
   const [closeShift, setCloseShift] = useState<{ x: number; y: number } | null>(null)
@@ -294,7 +296,7 @@ export default function ElementDetail({
             <Suspense fallback={<AtomLoader />}>
               {atomReady ? (
                 <div className="atom-canvas-wrap">
-                  <AtomCanvas element={element} />
+                  <AtomCanvas element={element} valenceOnly={valenceOnly} />
                 </div>
               ) : (
                 <AtomLoader />
@@ -321,15 +323,28 @@ export default function ElementDetail({
           </div>
           <div className="visual-controls">
             <p className="visual-hint">{t.dragHint}</p>
-            <button
-              type="button"
-              className="fullscreen-button"
-              onClick={toggleFullscreen}
-              aria-label={isFullscreen ? t.exitFullscreen : t.enterFullscreen}
-              title={isFullscreen ? t.exitFullscreen : t.fullscreen}
-            >
-              {isFullscreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
-            </button>
+            <div className="visual-actions">
+              <button
+                type="button"
+                className={`valence-button${valenceOnly ? ' is-active' : ''}`}
+                onClick={() => setValenceOnly((value) => !value)}
+                aria-pressed={valenceOnly}
+                aria-label={valenceOnly ? t.showAllShells : t.valenceOnly}
+                title={valenceOnly ? t.showAllShells : t.valenceOnly}
+              >
+                <Orbit size={15} />
+                <span>{t.valence}</span>
+              </button>
+              <button
+                type="button"
+                className="fullscreen-button"
+                onClick={toggleFullscreen}
+                aria-label={isFullscreen ? t.exitFullscreen : t.enterFullscreen}
+                title={isFullscreen ? t.exitFullscreen : t.fullscreen}
+              >
+                {isFullscreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
+              </button>
+            </div>
           </div>
         </aside>
 
