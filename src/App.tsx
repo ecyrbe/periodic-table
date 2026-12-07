@@ -30,13 +30,23 @@ function getInitialTheme(): Theme {
   }
 }
 
+function detectLang(): Lang {
+  if (typeof navigator === 'undefined') return 'en'
+  const candidates = [navigator.language, ...(navigator.languages ?? [])]
+  for (const candidate of candidates) {
+    if (!candidate) continue
+    const code = candidate.toLowerCase().split('-')[0]
+    if (isLang(code)) return code
+  }
+  return 'en'
+}
+
 function getInitialLang(): Lang {
   try {
     const saved = localStorage.getItem(LANG_KEY)
-    return isLang(saved) ? saved : 'en'
-  } catch {
-    return 'en'
-  }
+    if (isLang(saved)) return saved
+  } catch {}
+  return detectLang()
 }
 
 interface FlightState {
